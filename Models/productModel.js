@@ -15,9 +15,9 @@ const ProductSchema = mongoose.Schema({
         require: true,
         default: 0
     },
-    image: {
+    ImageUrl: {
         type: String,
-        require: false,
+        require: true,
     },
 
 },
@@ -25,6 +25,4 @@ const ProductSchema = mongoose.Schema({
 
     });
 
-const Product = mongoose.model("Product", ProductSchema);
-
-module.exports = Product;
+module.exports = mongoose.model('Product', productSchema);

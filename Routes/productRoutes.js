@@ -1,20 +1,27 @@
-const express = require("express");
-const Product = require("../productModel");
-const router = express.Router ();
-const {getProducts, getProduct, createProduct, updatedProduct, deleteProduct } = require('../Controllers/productController');
-const { get } = require("mongoose");
+const express = require('express');
+const router1 = express.Router();
+const productController = require('../Controllers/productController');
 
-router.get('/', getProducts);
+//bring in middleware
+const { protect } = require('../Middlewares/authMiddleware');
+const { authorizeRoles } = require('../Middlewares/roleMiddleware');
 
-router.get('/:id', getProduct);
+//router1.use(protect)
 
-router.post('/', createProduct);
+// Create
+router1.post('/products', protect, authorizeRoles('admin'), productController.createProduct);
+router1.post('/createproductwithemail', productController.createProductwithEmail);
 
-router.put('/:id', updatedProduct);
+// Read
+router1.get('/products', protect, authorizeRoles('salesperson'), productController.getProducts);
+router1.get('/products/:id', productController.getProduct);
 
-router.delete('/:id',deleteProduct);
+//Update
+router1.put('/products/:id', productController.updatedProduct);
+router1.patch('/upload/:id', productController.updateProductImage);
 
-console.log(getProducts);
+// Delete
+router1.delete('/products/:id', protect, authorizeRoles('admin'), productController.deleteProduct);
 
 
-module.exports = router;
+module.exports = router1;
